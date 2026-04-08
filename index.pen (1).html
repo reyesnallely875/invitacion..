@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenia 8 años</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(#fffdf5, #ffe8a3);
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* SOBRE ANIMADO */
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      background: #ffd166;
+      margin: 80px auto;
+      border-radius: 10px;
+      cursor: pointer;
+      animation: flotar 2s infinite ease-in-out;
+    }
+
+    .envelope:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-bottom: 90px solid #ffb703;
+    }
+
+    @keyframes flotar {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* TARJETA */
+    .card {
+      display: none;
+      margin: 20px auto;
+      background: #fffaf0;
+      padding: 25px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1s;
+      box-sizing: border-box;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* IMAGEN */
+    .card img {
+      width: 150px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* TEXTO */
+    h1 {
+      color: #d62828;
+      font-size: 26px;
+      margin: 10px 0;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 8px 0;
+    }
+
+    p {
+      color: #5a3e1b;
+      font-size: 18px;
+      margin: 6px 0;
+    }
+
+    #countdown {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 15px 0;
+      color: #6a4c93;
+    }
+
+    .frase {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #d62828;
+    }
+
+    /* BOTONES */
+    .btn {
+      display: block;
+      margin: 10px auto;
+      padding: 12px;
+      width: 85%;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .map {
+      background: #ffd166;
+      color: #5a3e1b;
+    }
+
+    .wa {
+      background: #25D366;
+      color: white;
+    }
+
+    /* GLOBOS */
+    .balloon {
+      position: fixed;
+      bottom: -100px;
+      width: 30px;
+      height: 40px;
+      border-radius: 50%;
+      animation: rise 6s infinite;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-120vh);
+      }
+    }
+
+    /* MIEL */
+    .honey {
+      position: fixed;
+      top: -50px;
+      width: 20px;
+      height: 30px;
+      background: #ffb703;
+      border-radius: 50%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh);
+      }
+    }
+
+    /* ABEJAS */
+    .bee {
+      position: fixed;
+      width: 35px;
+      animation: volar linear infinite;
+    }
+
+    @keyframes volar {
+      from {
+        transform: translateX(-10vw);
+      }
+
+      to {
+        transform: translateX(110vw);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ABEJAS -->
+  <img class="bee" src="https://cdn-icons-png.flaticon.com/512/616/616494.png" style="top:20%; animation-duration:6s;">
+  <img class="bee" src="https://cdn-icons-png.flaticon.com/512/616/616494.png" style="top:60%; animation-duration:8s;">
+
+  <!-- SOBRE -->
+  <div class="envelope" onclick="abrirInvitacion()"></div>
+
+  <!-- TARJETA -->
+  <div class="card" id="card">
+    <img src="https://i.pinimg.com/236x/b8/53/a5/b853a519399997b36a5d8fb7d6abdbda.jpg">
+
+    <h1>🍯 ¡KENIA! 🍯</h1>
+    <p>Te invita a su cumpleaños</p>
+    <h1>🎂 numero 8 🎉</h1>
+
+    <p>📅 17 de abril 2026</p>
+    <p>⏰ 3:00 PM</p>
+    <p>📍 San Jerónimo Acazulco</p>
+
+    <div id="countdown"></div>
+
+    <a class="btn map" href="https://maps.app.goo.gl/ieD9N6cxqB2SbgAc6" target="_blank">
+      📍 Ver ubicación
+    </a>
+
+    <a class="btn wa" href="https://wa.me/7291638131?text=Confirmo%20asistencia%20al%20cumpleaños%20de%20Kenia">
+      ✅ Confirmar asistencia
+    </a>
+
+    <div class="frase">💛 ¡No faltes! 💛</div>
+  </div>
+
+  <!-- MÚSICA -->
+  <audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-smile.mp3">
+  </audio>
+
+  <script>
+    function abrirInvitacion() {
+      document.querySelector(".envelope").style.display = "none";
+      document.getElementById("card").style.display = "block";
+      document.getElementById("music").play();
+    }
+    /* COUNTDOWN */
+    const eventDate = new Date("2026-04-17T15:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = eventDate - now;
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "🎉 ¡Es hoy! 🎉";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("countdown").innerHTML =
+        `⏳ Faltan: ${d} días ${h}h ${m}m ${s}s`;
+    }, 1000);
+    /* GLOBOS */
+    for (let i = 0; i < 10; i++) {
+      let b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = Math.random() * 100 + "vw";
+      b.style.background = ["#ff4d6d", "#4cc9f0", "#ffd166", "#80ed99"][Math.floor(Math.random() * 4)];
+      b.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(b);
+    }
+    /* MIEL */
+    for (let i = 0; i < 15; i++) {
+      let h = document.createElement("div");
+      h.className = "honey";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(h);
+    }
+  </script>
+
+</body>
+
+</html>
+
